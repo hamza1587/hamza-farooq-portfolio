@@ -62,3 +62,15 @@ test('progressive interaction keeps accessible state in sync', () => {
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /prefers-reduced-motion/);
 });
+
+test('mobile navigation keeps a visible fallback without JavaScript', () => {
+  assert.match(css, /html:not\(\.js\)\s+\.menu-button\s*\{[^}]*display:\s*none/i);
+  assert.match(css, /html:not\(\.js\)\s+\.site-header\s+nav\s*\{[^}]*position:\s*static/i);
+});
+
+test('illustrative project art and public copy do not invent evidence', () => {
+  assert.doesNotMatch(html, /\$48,290|12 available|Product owner/i);
+  assert.doesNotMatch(html, /<dt>4<\/dt><dd>accounting integrations/i);
+  assert.doesNotMatch(html, />Led the Oykos platform end to end/i);
+  assert.match(html, /Handled almost the entire Oykos platform/i);
+});
