@@ -94,3 +94,13 @@ test('the portrait is naturally sized and unfiltered', () => {
   assert.match(css, /\.portrait-wrap img\s*\{[^}]*object-fit:\s*contain/i);
   assert.match(css, /\.portrait-wrap img\s*\{[^}]*filter:\s*none/i);
 });
+
+test('the desktop hero starts closer to the header', () => {
+  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.hero\s*\{[^}]*align-items:\s*start[^}]*padding-top:\s*clamp\(42px,4vw,64px\)/i);
+});
+
+test('section rhythm stays compact on wide screens', () => {
+  assert.match(css, /\.section-pad\s*\{padding:\s*clamp\(72px,7vw,110px\)/i);
+  assert.match(css, /\.section-head\s*\{[^}]*margin-bottom:\s*clamp\(42px,5vw,72px\)/i);
+  assert.match(css, /\.case\s*\{[^}]*margin-bottom:\s*clamp\(28px,4vw,52px\)/i);
+});
