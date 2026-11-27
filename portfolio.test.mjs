@@ -74,3 +74,11 @@ test('illustrative project art and public copy do not invent evidence', () => {
   assert.doesNotMatch(html, />Led the Oykos platform end to end/i);
   assert.match(html, /Handled almost the entire Oykos platform/i);
 });
+
+test('the visual palette uses a cohesive warm-neutral and blue system', () => {
+  assert.match(css, /--paper:#f5f2eb/i);
+  assert.match(css, /--ink:#152033/i);
+  assert.match(css, /--cobalt:#1f4dd8/i);
+  assert.match(css, /--coral:#d96c4f/i);
+  assert.doesNotMatch(css, /#dfff45|--acid:#dfff45/i);
+});
