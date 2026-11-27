@@ -103,5 +103,6 @@ test('section rhythm stays compact on wide screens', () => {
   assert.match(css, /\.section-pad\s*\{padding:\s*clamp\(56px,5vw,84px\)/i);
   assert.match(css, /\.section-head\s*\{[^}]*margin-bottom:\s*clamp\(28px,3vw,44px\)/i);
   assert.match(css, /\.case\s*\{[^}]*margin-bottom:\s*clamp\(28px,4vw,52px\)/i);
-  assert.match(css, /\.work \.section-head\s*\{[^}]*margin-bottom:\s*28px/i);
+  assert.match(css, /\.work \.section-head\s*\{[^}]*margin-bottom:\s*clamp\(56px,5vw,84px\)/i);
+  assert.match(css, /\.section-head h2\s*\{[^}]*margin-bottom:\s*0/i);
 });
