@@ -14,9 +14,9 @@ try { js = await readFile(join(here, 'app.js'), 'utf8'); } catch {}
 test('the page presents Hamza with verified senior-engineering proof', () => {
   assert.match(html, /I build the systems people rely on/i);
   assert.match(html, /7\+ years/i);
-  assert.match(html, /10,000\+ parents/i);
+  assert.match(html, /30% faster/i);
   assert.match(html, /20[- ]person/i);
-  assert.match(html, /34 requests to 7/i);
+  assert.match(html, /Gym Management System/i);
 });
 
 test('the document exposes scannable semantic destinations', () => {
@@ -71,8 +71,8 @@ test('mobile navigation keeps a visible fallback without JavaScript', () => {
 test('illustrative project art and public copy do not invent evidence', () => {
   assert.doesNotMatch(html, /\$48,290|12 available|Product owner/i);
   assert.doesNotMatch(html, /<dt>4<\/dt><dd>accounting integrations/i);
-  assert.doesNotMatch(html, />Led the Oykos platform end to end/i);
-  assert.match(html, /Handled almost the entire Oykos platform/i);
+  assert.match(html, /300\+<\/dt><dd>automated tests/i);
+  assert.match(html, /30% faster/i);
 });
 
 test('the visual palette uses a cohesive warm-neutral and blue system', () => {
@@ -81,4 +81,16 @@ test('the visual palette uses a cohesive warm-neutral and blue system', () => {
   assert.match(css, /--cobalt:#1f4dd8/i);
   assert.match(css, /--coral:#d96c4f/i);
   assert.doesNotMatch(css, /#dfff45|--acid:#dfff45/i);
+});
+
+test('the public portfolio omits Oykos and features the gym platform instead', () => {
+  assert.doesNotMatch(html, /Oykos|Oykomed/i);
+  assert.match(html, /Gym Management System/i);
+  assert.match(html, /biometric check-in/i);
+});
+
+test('the portrait is naturally sized and unfiltered', () => {
+  assert.match(css, /\.portrait-wrap\s*\{[^}]*max-width:\s*420px/i);
+  assert.match(css, /\.portrait-wrap img\s*\{[^}]*object-fit:\s*contain/i);
+  assert.match(css, /\.portrait-wrap img\s*\{[^}]*filter:\s*none/i);
 });

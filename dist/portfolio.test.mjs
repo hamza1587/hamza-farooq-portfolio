@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const html = await readFile(join(here, 'index.html'), 'utf8');
+let css = '';
+try { css = await readFile(join(here, 'styles.css'), 'utf8'); } catch {}
+let js = '';
+try { js = await readFile(join(here, 'app.js'), 'utf8'); } catch {}
+
+test('the page presents Hamza with verified senior-engineering proof', () => {
+  assert.match(html, /I build the systems people rely on/i);
+  assert.match(html, /7\+ years/i);
+  assert.match(html, /30% faster/i);
+  assert.match(html, /20[- ]person/i);
+  assert.match(html, /Gym Management System/i);
+});
+
+test('the document exposes scannable semantic destinations', () => {
+  for (const id of ['work', 'about', 'experience', 'contact']) {
+    assert.match(html, new RegExp(`<section[^>]+id=["']${id}["']`, 'i'));
+  }
+  assert.match(html, /<main[^>]+id=["']main-content["']/i);
+  assert.match(html, /<nav[^>]+aria-label=["']Primary["']/i);
+});
+
+test('local portrait and resume assets resolve', async () => {
+  await access(join(here, 'images', 'hamza-portrait.jpg'));
+  await access(join(here, 'Hamza-Farooq-CV.pdf'));
+  assert.match(html, /images\/hamza-portrait\.jpg/);
+  assert.match(html, /Hamza-Farooq-CV\.pdf/);
+});
+
+test('metadata describes the portfolio and its portrait', () => {
+  assert.match(html, /<meta name=["']description["'][^>]+content=["'][^"']*Senior Full Stack Developer/i);
+  assert.match(html, /property=["']og:image["'][^>]+images\/hamza-portrait\.jpg/i);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /"@type"\s*:\s*"Person"/);
+});
+
+test('the experience avoids generic developer-portfolio gimmicks', () => {
+  assert.doesNotMatch(html, /class=["'][^"']*cursor/i);
+  assert.doesNotMatch(html, /theme-toggle|theme-btn/i);
+  assert.doesNotMatch(html, /class=["'][^"']*intro(?:\s|["'])/i);
+});
+
+test('the editorial visual system is responsive and motion-safe', () => {
+  assert.match(html, /<link rel=["']stylesheet["'] href=["']styles\.css["']/i);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media\s*\([^)]*max-width/i);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/i);
+  assert.match(css, /--cobalt\s*:/i);
+});
+
+test('progressive interaction keeps accessible state in sync', () => {
+  assert.match(html, /<script src=["']app\.js["'] defer><\/script>/i);
+  assert.match(html, /aria-expanded=["']false["']/i);
+  assert.match(js, /setAttribute\(['"]aria-expanded['"]/);
+  assert.match(js, /IntersectionObserver/);
+  assert.match(js, /prefers-reduced-motion/);
+});
+
+test('mobile navigation keeps a visible fallback without JavaScript', () => {
+  assert.match(css, /html:not\(\.js\)\s+\.menu-button\s*\{[^}]*display:\s*none/i);
+  assert.match(css, /html:not\(\.js\)\s+\.site-header\s+nav\s*\{[^}]*position:\s*static/i);
+});
+
+test('illustrative project art and public copy do not invent evidence', () => {
+  assert.doesNotMatch(html, /\$48,290|12 available|Product owner/i);
+  assert.doesNotMatch(html, /<dt>4<\/dt><dd>accounting integrations/i);
+  assert.match(html, /300\+<\/dt><dd>automated tests/i);
+  assert.match(html, /30% faster/i);
+});
+
+test('the visual palette uses a cohesive warm-neutral and blue system', () => {
+  assert.match(css, /--paper:#f5f2eb/i);
+  assert.match(css, /--ink:#152033/i);
+  assert.match(css, /--cobalt:#1f4dd8/i);
+  assert.match(css, /--coral:#d96c4f/i);
+  assert.doesNotMatch(css, /#dfff45|--acid:#dfff45/i);
+});
+
+test('the public portfolio omits Oykos and features the gym platform instead', () => {
+  assert.doesNotMatch(html, /Oykos|Oykomed/i);
+  assert.match(html, /Gym Management System/i);
+  assert.match(html, /biometric check-in/i);
+});
+
+test('the portrait is naturally sized and unfiltered', () => {
+  assert.match(css, /\.portrait-wrap\s*\{[^}]*max-width:\s*420px/i);
+  assert.match(css, /\.portrait-wrap img\s*\{[^}]*object-fit:\s*contain/i);
+  assert.match(css, /\.portrait-wrap img\s*\{[^}]*filter:\s*none/i);
+});
