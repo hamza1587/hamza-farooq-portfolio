@@ -106,3 +106,8 @@ test('section rhythm stays compact on wide screens', () => {
   assert.match(css, /\.work \.section-head\s*\{[^}]*margin-bottom:\s*clamp\(56px,5vw,84px\)/i);
   assert.match(css, /\.section-head h2\s*\{[^}]*margin-bottom:\s*0/i);
 });
+
+test('adjacent work and about sections do not stack vertical gaps', () => {
+  assert.match(css, /\.work\s*\{[^}]*padding-bottom:\s*0/i);
+  assert.match(css, /\.work \.case:last-child\s*\{[^}]*margin-bottom:\s*0/i);
+});
