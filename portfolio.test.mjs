@@ -117,5 +117,5 @@ test('contact section uses the same compact vertical rhythm', () => {
 });
 
 test('desktop hero title leaves room for its calls to action', () => {
-  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.hero h1\s*\{[^}]*font-size:\s*clamp\(64px,6\.5vw,96px\)/i);
+  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.hero h1\s*\{[^}]*font-size:\s*clamp\(66px,7vw,104px\)/i);
 });
