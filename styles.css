@@ -14,4 +14,4 @@
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js [data-reveal]:not(.is-visible){opacity:1;transform:none}}
 .portrait-wrap{max-width:420px}.portrait-wrap figure{transform:rotate(1deg);padding:10px 10px 38px;box-shadow:0 20px 45px rgba(21,32,51,.13)}.portrait-wrap img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;filter:none}.gym-art{background:#d8e0ff}.gym-art svg{position:absolute;inset:0;width:100%;height:100%}.gym-art svg path{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-dasharray:8 10}
 @media (min-width:1001px){.hero{align-items:start;padding-top:clamp(42px,4vw,64px);padding-bottom:clamp(58px,6vw,92px)}.hero-copy,.portrait-wrap{margin-top:0}}
-.section-pad{padding:clamp(72px,7vw,110px) var(--pad)}.section-head{margin-bottom:clamp(42px,5vw,72px)}.case{margin-bottom:clamp(28px,4vw,52px)}
+.section-pad{padding:clamp(56px,5vw,84px) var(--pad)}.section-head{margin-bottom:clamp(28px,3vw,44px)}.work .section-head{margin-bottom:28px}.case{margin-bottom:clamp(28px,4vw,52px)}

@@ -100,7 +100,8 @@ test('the desktop hero starts closer to the header', () => {
 });
 
 test('section rhythm stays compact on wide screens', () => {
-  assert.match(css, /\.section-pad\s*\{padding:\s*clamp\(72px,7vw,110px\)/i);
-  assert.match(css, /\.section-head\s*\{[^}]*margin-bottom:\s*clamp\(42px,5vw,72px\)/i);
+  assert.match(css, /\.section-pad\s*\{padding:\s*clamp\(56px,5vw,84px\)/i);
+  assert.match(css, /\.section-head\s*\{[^}]*margin-bottom:\s*clamp\(28px,3vw,44px\)/i);
   assert.match(css, /\.case\s*\{[^}]*margin-bottom:\s*clamp\(28px,4vw,52px\)/i);
+  assert.match(css, /\.work \.section-head\s*\{[^}]*margin-bottom:\s*28px/i);
 });
