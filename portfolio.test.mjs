@@ -119,3 +119,9 @@ test('contact section uses the same compact vertical rhythm', () => {
 test('desktop hero title leaves room for its calls to action', () => {
   assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.hero h1\s*\{[^}]*font-size:\s*clamp\(66px,7vw,104px\)/i);
 });
+
+test('desktop contact typography stays balanced across both columns', () => {
+  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.contact\s*\{[^}]*min-height:\s*calc\(100vh - 76px\)[^}]*align-items:\s*center/i);
+  assert.match(css, /\.contact h2\s*\{[^}]*font-size:\s*clamp\(50px,5\.9vw,88px\)/i);
+  assert.match(css, /\.contact-card>a\s*\{[^}]*font:\s*500 clamp\(23px,2\.6vw,38px\)\/1\.05 var\(--serif\)/i);
+});
