@@ -121,7 +121,8 @@ test('desktop hero title leaves room for its calls to action', () => {
 });
 
 test('desktop contact typography stays balanced across both columns', () => {
-  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.contact\s*\{[^}]*min-height:\s*calc\(100vh - 76px\)[^}]*align-items:\s*center/i);
+  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.contact\s*\{[^}]*align-items:\s*center/i);
+  assert.doesNotMatch(css, /\.contact\s*\{[^}]*min-height:\s*calc\(100vh - 76px\)/i);
   assert.match(css, /\.contact h2\s*\{[^}]*font-size:\s*clamp\(48px,5\.6vw,84px\)[^}]*line-height:\s*\.98[^}]*margin-bottom:\s*0/i);
   assert.match(css, /\.contact h2 em\s*\{[^}]*display:\s*inline-block[^}]*margin-top:\s*\.08em/i);
   assert.match(css, /\.contact \.kicker\s*\{[^}]*margin-bottom:\s*24px/i);
