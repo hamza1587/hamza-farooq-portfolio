@@ -112,6 +112,11 @@ test('adjacent work and about sections do not stack vertical gaps', () => {
   assert.match(css, /\.work \.case:last-child\s*\{[^}]*margin-bottom:\s*0/i);
 });
 
+test('about title is visually centered against the principles list', () => {
+  assert.match(css, /@media\s*\(min-width:\s*1001px\)\s*\{\.about-title\s*\{[^}]*align-self:\s*center/i);
+  assert.match(css, /\.about-title h2\s*\{[^}]*margin-top:\s*24px/i);
+});
+
 test('contact section uses the same compact vertical rhythm', () => {
   assert.match(css, /\.contact\s*\{[^}]*padding:\s*clamp\(56px,5vw,84px\) var\(--pad\)/i);
 });
