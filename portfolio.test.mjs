@@ -69,7 +69,7 @@ test('mobile navigation keeps a visible fallback without JavaScript', () => {
 });
 
 test('mobile navigation opens as a clean vertical overlay instead of a right drawer', () => {
-  assert.match(css, /@media\s*\(max-width:\s*700px\)[^{]*\{[\s\S]*?\.js \.site-header nav\s*\{[^}]*position:\s*absolute[^}]*inset:\s*100% 0 auto[^}]*min-height:\s*calc\(100dvh - 68px\)[^}]*justify-content:\s*flex-start[^}]*opacity:\s*0[^}]*transform:\s*translateY\(-12px\)/i);
+  assert.match(css, /@media\s*\(max-width:\s*700px\)[^{]*\{[\s\S]*?\.js \.site-header nav\s*\{[^}]*position:\s*absolute[^}]*top:\s*100%[^}]*left:\s*0[^}]*width:\s*100%[^}]*max-width:\s*100%[^}]*min-height:\s*calc\(100dvh - 68px\)[^}]*justify-content:\s*flex-start[^}]*opacity:\s*0[^}]*transform:\s*translateY\(-12px\)/i);
   assert.match(css, /\.js \.site-header nav \.nav-contact:last-child\s*\{[^}]*border:\s*1px solid var\(--ink\)/i);
   assert.match(css, /\.js \.site-header\.menu-open nav\s*\{[^}]*opacity:\s*1[^}]*visibility:\s*visible[^}]*transform:\s*none/i);
   assert.doesNotMatch(js, /document\.body\.style\.overflow\s*=/i);
