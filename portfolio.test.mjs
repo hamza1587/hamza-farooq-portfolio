@@ -68,6 +68,12 @@ test('mobile navigation keeps a visible fallback without JavaScript', () => {
   assert.match(css, /html:not\(\.js\)\s+\.site-header\s+nav\s*\{[^}]*position:\s*static/i);
 });
 
+test('mobile navigation opens as a compact dropdown instead of a right drawer', () => {
+  assert.match(css, /@media\s*\(max-width:\s*700px\)[^{]*\{[\s\S]*?\.js \.site-header nav\s*\{[^}]*inset:\s*100% 0 auto[^}]*opacity:\s*0[^}]*transform:\s*translateY\(-8px\)/i);
+  assert.match(css, /\.js \.site-header\.menu-open nav\s*\{[^}]*opacity:\s*1[^}]*visibility:\s*visible[^}]*transform:\s*none/i);
+  assert.doesNotMatch(js, /document\.body\.style\.overflow\s*=/i);
+});
+
 test('illustrative project art and public copy do not invent evidence', () => {
   assert.doesNotMatch(html, /\$48,290|12 available|Product owner/i);
   assert.doesNotMatch(html, /<dt>4<\/dt><dd>accounting integrations/i);

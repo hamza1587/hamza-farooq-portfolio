@@ -9,7 +9,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 function setMenu(open) {
   header.classList.toggle('menu-open', open);
   menuButton.setAttribute('aria-expanded', String(open));
-  document.body.style.overflow = open ? 'hidden' : '';
 }
 
 menuButton.addEventListener('click', () => {
